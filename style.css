@@ -1818,29 +1818,77 @@ tbody tr.cp-changed td:first-child {
 
 /* ── Statistics ─────────────────────────────────────────────────────────────── */
 
+/* Headed like the transaction history, with its rows in one outlined card like About's links. */
+#statistics {
+  width: min(24rem, calc(100vw - 2rem));
+  min-width: 0;
+  border-radius: 14px;
+  border-color: var(--line);
+}
+
+#statistics .statistics-body {
+  padding: 1.25rem 1.25rem 0;
+}
+
+#statistics .statistics-body h2 {
+  padding: 0;
+  text-align: left;
+  font-size: 1.3rem;
+  color: var(--ink);
+  background: none;
+  box-shadow: none;
+}
+
+#statistics .statistics-body p {
+  margin: 0.15rem 0 0;
+  padding: 0;
+  max-width: none;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
 #statistics #statistics-list {
-  outline: none;
+  margin-top: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  outline: none; /* focused on opening, so Back and Close stay plain until someone tabs to them */
+}
+
+#statistics dt,
+#statistics dd {
+  padding: 0.6rem 0.85rem;
+  border: 0;
+  background: none;
+}
+
+#statistics dt {
+  font-weight: 400;
 }
 
 #statistics dd {
   text-align: right;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
+}
+
+#statistics dd ~ :is(dt, dd) {
+  border-top: 1px solid var(--line);
 }
 
 @media (max-width: 700px) {
   #statistics .statistics-body {
     flex: 1;
     overflow-y: auto;
+    padding: 0.5rem 1rem calc(1rem + env(safe-area-inset-bottom));
   }
 
-  /* The back-arrow bar already says Statistics. */
   #statistics .statistics-body h2 {
-    display: none;
+    display: none; /* the back-arrow bar names the page */
   }
 
   #statistics dt,
   #statistics dd {
-    padding: 0.75rem 1rem;
+    padding: 0.85rem 1rem;
   }
 }
 
